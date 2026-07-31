@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World Test - 代码学习平台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 1200px;
+      padding: 40px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    .editor-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .editor-panel {
+      background: #1e1e1e;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .editor-header {
+      background: #2d2d2d;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #3d3d3d;
+    }
+
+    .editor-header span {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .language-selector {
+      background: #3d3d3d;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .language-selector:focus {
+      outline: none;
+    }
+
+    .code-area {
+      padding: 20px;
+      min-height: 300px;
+    }
+
+    .code-area textarea {
+      width: 100%;
+      min-height: 260px;
+      background: transparent;
+      border: none;
+      color: #d4d4d4;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    .code-area textarea::placeholder {
+      color: #6a9955;
+    }
+
+    .output-panel {
+      background: #1e1e1e;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .output-header {
+      background: #2d2d2d;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #3d3d3d;
+    }
+
+    .output-header span {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .output-content {
+      padding: 20px;
+      min-height: 300px;
+      color: #d4d4d4;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-y: auto;
+    }
+
+    .output-content .error {
+      color: #f44747;
+    }
+
+    .output-content .success {
+      color: #6a9955;
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+      transform: translateY(-2px);
+    }
+
+    .ai-feedback {
+      margin-top: 30px;
+      background: #f8f9ff;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #e0e3ff;
+    }
+
+    .ai-feedback h3 {
+      color: #667eea;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .ai-feedback-content {
+      color: #444;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .challenges {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .challenge-card {
+      background: #f8f9ff;
+      border: 1px solid #e0e3ff;
+      border-radius: 10px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .challenge-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+    }
+
+    .challenge-card h4 {
+      color: #667eea;
+      margin-bottom: 8px;
+    }
+
+    .challenge-card p {
+      color: #666;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .editor-section {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 Hello World Test</h1>
+      <p>在线代码编辑器 · 零配置运行 · AI智能纠错</p>
+    </div>
+
+    <div class="editor-section">
+      <div class="editor-panel">
+        <div class="editor-header">
+          <span>📝 代码编辑器</span>
+          <select class="language-selector" id="languageSelect">
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+          </select>
+        </div>
+        <div class="code-area">
+          <textarea id="codeEditor" placeholder="在此输入代码...">console.log("Hello, World!");</textarea>
+        </div>
+      </div>
+
+      <div class="output-panel">
+        <div class="output-header">
+          <span>🖥️ 运行结果</span>
+          <span id="executionTime" style="color:#888;font-size:0.8rem;"></span>
+        </div>
+        <div class="output-content" id="outputContent">
+          点击「运行代码」查看结果
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" onclick="runCode()">▶ 运行代码</button>
+      <button class="btn btn-secondary" onclick="clearCode()">🗑️ 清空</button>
+      <button class="btn btn-secondary" onclick="resetCode()">🔄 重置</button>
+    </div>
+
+    <div class="ai-feedback">
+      <h3>🤖 AI 代码分析</h3>
+      <div class="ai-feedback-content" id="aiFeedback">
+        点击「运行代码」后，AI将自动分析您的代码...
+      </div>
+    </div>
+
+    <div class="challenges">
+      <div class="challenge-card" onclick="loadChallenge('hello')">
+        <h4>👋 Hello World</h4>
+        <p>输出 "Hello, World!"</p>
+      </div>
+      <div class="challenge-card" onclick="loadChallenge('sum')">
+        <h4>➕ 两数之和</h4>
+        <p>计算两个数字的和</p>
+      </div>
+      <div class="challenge-card" onclick="loadChallenge('loop')">
+        <h4>🔄 循环打印</h4>
+        <p>循环打印1到10</p>
+      </div>
+      <div class="challenge-card" onclick="loadChallenge('array')">
+        <h4>📊 数组操作</h4>
+        <p>找出数组中的最大值</p>
+      </div>
+      <div class="challenge-card" onclick="loadChallenge('function')">
+        <h4>⚡ 函数练习</h4>
+        <p>创建一个计算平方的函数</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const challenges = {
+      hello: {
+        javascript: 'console.log("Hello, World!");',
+        python: 'print("Hello, World!")'
+      },
+      sum: {
+        javascript: 'function sum(a, b) {\n  return a + b;\n}\n\nconsole.log(sum(5, 3));',
+        python: 'def sum(a, b):\n    return a + b\n\nprint(sum(5, 3))'
+      },
+      loop: {
+        javascript: 'for (let i = 1; i <= 10; i++) {\n  console.log(i);\n}',
+        python: 'for i in range(1, 11):\n    print(i)'
+      },
+      array: {
+        javascript: 'const numbers = [3, 7, 2, 9, 5];\nconst max = Math.max(...numbers);\nconsole.log(`最大值是: ${max}`);',
+        python: 'numbers = [3, 7, 2, 9, 5]\nmax_value = max(numbers)\nprint(f"最大值是: {max_value}")'
+      },
+      function: {
+        javascript: 'function square(x) {\n  return x * x;\n}\n\nconsole.log(square(4));\nconsole.log(square(7));',
+        python: 'def square(x):\n    return x * x\n\nprint(square(4))\nprint(square(7))'
+      }
+    };
+
+    function loadChallenge(name) {
+      const lang = document.getElementById('languageSelect').value;
+      const code = challenges[name][lang];
+      document.getElementById('codeEditor').value = code;
+      document.getElementById('outputContent').textContent = '挑战已加载，点击「运行代码」执行';
+      document.getElementById('aiFeedback').textContent = '代码已加载，运行后将进行AI分析...';
+    }
+
+    function runCode() {
+      const code = document.getElementById('codeEditor').value;
+      const lang = document.getElementById('languageSelect').value;
+      const output = document.getElementById('outputContent');
+      const aiFeedback = document.getElementById('aiFeedback');
+      const executionTime = document.getElementById('executionTime');
+      
+      output.textContent = '正在运行...';
+      aiFeedback.textContent = '正在分析代码...';
+      
+      const startTime = performance.now();
+      
+      setTimeout(() => {
+        try {
+          let result = '';
+          let error = null;
+
+          if (lang === 'javascript') {
+            const originalLog = console.log;
+            const logs = [];
+            console.log = (...args) => {
+              logs.push(args.map(arg => {
+                if (typeof arg === 'object') {
+                  try {
+                    return JSON.stringify(arg, null, 2);
+                  } catch {
+                    return String(arg);
+                  }
+                }
+                return String(arg);
+              }).join(' '));
+            };
+
+            try {
+              const func = new Function(code);
+              const returnValue = func();
+              if (returnValue !== undefined) {
+                logs.push(String(returnValue));
+              }
+              result = logs.join('\n');
+            } catch (e) {
+              error = e.message;
+            } finally {
+              console.log = originalLog;
+            }
+          } else if (lang === 'python') {
+            // Python support via simple simulation
+            const lines = code.split('\n');
+            const printLines = [];
+            let hasError = false;
+
+            lines.forEach(line => {
+              if (line.startsWith('print(')) {
+                const match = line.match(/print\((.+)\)/);
+                if (match) {
+                  let content = match[1];
+                  try {
+                    content = eval(content);
+                  } catch {
+                    // keep as string
+                  }
+                  printLines.push(String(content));
+                }
+              } else if (line.includes('=')) {
+                try {
+                  eval(line);
+                } catch (e) {
+                  // ignore assignment errors
+                }
+              } else if (line.trim() && !line.startsWith('#') && !line.startsWith('def ') && !line.startsWith('    ')) {
+                try {
+                  const val = eval(line);
+                  if (val !== undefined) {
+                    printLines.push(String(val));
+                  }
+                } catch (e) {
+                  error = e.message;
+                  hasError = true;
+                }
+              }
+            });
+
+            if (!hasError) {
+              result = printLines.join('\n');
+            }
+          }
+
+          const endTime = performance.now();
+          const execTime = (endTime - startTime).toFixed(2);
+          executionTime.textContent = `⏱️ ${execTime}ms`;
+
+          if (error) {
+            output.innerHTML = `<span class="error">❌ 错误: ${error}</span>`;
+            aiFeedback.textContent = `代码执行出错：${error}。建议检查语法是否正确，变量是否已定义。`;
+          } else {
+            output.innerHTML = result ? `<span class="success">${result}</span>` : '✅ 代码执行成功，无输出';
+            
+            // Simple AI feedback simulation
+            let feedback = '✅ 代码执行成功！';
+            if (result.includes('Hello') || result.includes('World')) {
+              feedback += '\n🎉 你成功输出了 "Hello, World!"，这是编程的第一步！';
+            }
+            if (code.includes('for') || code.includes('while')) {
+              feedback += '\n💡 你使用了循环结构，这是编程中的重要概念。';
+            }
+            if (code.includes('function') || code.includes('def ')) {
+              feedback += '\n🔧 你定义了函数，良好的代码组织习惯！';
+            }
+            if (code.includes('Math.max') || code.includes('max(')) {
+              feedback += '\n📊 你使用了数学函数，代码简洁高效。';
+            }
+            feedback += '\n\n📝 建议：\n- 尝试添加注释来解释代码逻辑\n- 考虑使用更有意义的变量名\n- 探索更多的编程概念';
+            
+            aiFeedback.textContent = feedback;
+          }
+        } catch (e) {
+          output.innerHTML = `<span class="error">❌ 运行时错误: ${e.message}</span>`;
+          aiFeedback.textContent = `发生意外错误：${e.message}。请重试或检查代码。`;
+        }
+      }, 300);
+    }
+
+    function clearCode() {
+      document.getElementById('codeEditor').value = '';
+      document.getElementById('outputContent').textContent = '代码已清空';
+      document.getElementById('aiFeedback').textContent = '等待输入代码...';
+      document.getElementById('executionTime').textContent = '';
+    }
+
+    function resetCode() {
+      document.getElementById('codeEditor').value = 'console.log("Hello, World!");';
+      document.getElementById('languageSelect').value = 'javascript';
+      document.getElementById('outputContent').textContent = '已重置为默认代码';
+      document.getElementById('aiFeedback').textContent = '点击「运行代码」查看AI分析';
+      document.getElementById('executionTime').textContent = '';
+    }
+
+    // Handle language change
+    document.getElementById('languageSelect').addEventListener('change', function() {
+      const currentCode = document.getElementById('codeEditor').value;
+      if (currentCode === 'console.log("Hello, World!");' || currentCode === 'print("Hello, World!")') {
+        if (this.value === 'javascript') {
+          document.getElementById('codeEditor').value = 'console.log("Hello, World!");';
+        } else {
+          document.getElementById('codeEditor').value = 'print("Hello, World!")';
+        }
+      }
+    });
+  </script>
+</body>
+</html>
